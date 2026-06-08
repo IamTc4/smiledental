@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Our Dentists | Lumina Dental Clinic Mumbai</title>
+  <meta name="description" content="Meet the expert dental team at Lumina Dental Clinic in Bandra, Mumbai. BDS, MDS certified specialists in General, Cosmetic, Orthodontic, and Implant dentistry.">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <script type="application/ld+json">
+  [
+    {"@context":"https://schema.org","@type":"Person","name":"Dr. Priya Sharma","jobTitle":"General & Cosmetic Dentist","worksFor":{"@type":"MedicalOrganization","name":"Lumina Dental Clinic"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Grant Medical College, Mumbai"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"degree","educationalLevel":"MDS Oral Medicine"},"knowsAbout":["Root Canal Treatment","Cosmetic Dentistry","Laser Dentistry"]},
+    {"@context":"https://schema.org","@type":"Person","name":"Dr. Rajesh Patel","jobTitle":"Implantologist & Oral Surgeon","worksFor":{"@type":"MedicalOrganization","name":"Lumina Dental Clinic"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Nair Hospital Dental College"},"knowsAbout":["Dental Implants","Oral Surgery","Bone Grafting"]},
+    {"@context":"https://schema.org","@type":"Person","name":"Dr. Ananya Iyer","jobTitle":"Orthodontist","worksFor":{"@type":"MedicalOrganization","name":"Lumina Dental Clinic"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Government Dental College, Mumbai"},"knowsAbout":["Invisalign","Metal Braces","Malocclusion Treatment"]}
+  ]
+  </script>
+  <style>
+    .doctor-hero { background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%); padding: calc(var(--header-h) + 48px) 0 64px; color: white; }
+    .doctor-card {
+      background: white; border-radius: var(--radius-xl); overflow: hidden;
+      border: 1px solid var(--border-light); transition: all var(--transition);
+      box-shadow: var(--shadow-sm);
+    }
+    .doctor-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-xl); }
+    .doctor-img { height: 280px; background: linear-gradient(135deg, var(--accent), var(--primary-light)); position: relative; overflow: hidden; }
+    .doctor-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .doctor-specialty-badge { position: absolute; top: 14px; right: 14px; background: var(--primary); color: white; padding: 4px 12px; border-radius: 20px; font-size: .72rem; font-weight: 800; }
+    .doctor-body { padding: 24px; }
+    .doctor-name { font-size: 1.25rem; font-weight: 900; margin-bottom: 4px; }
+    .doctor-title { color: var(--primary); font-size: .88rem; font-weight: 700; margin-bottom: 12px; }
+    .doctor-credentials { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .credential-badge { background: var(--accent); color: var(--primary); padding: 3px 10px; border-radius: 20px; font-size: .72rem; font-weight: 800; border: 1px solid rgba(8,145,178,.2); }
+    .doctor-quote { font-style: italic; font-size: .88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; border-left: 3px solid var(--primary); padding-left: 12px; }
+    .doctor-stats { display: flex; gap: 20px; padding-top: 16px; border-top: 1px solid var(--border-light); }
+    .doctor-stat { text-align: center; }
+    .doctor-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; color: var(--primary); }
+    .doctor-stat-label { font-size: .7rem; color: var(--text-muted); font-weight: 600; }
+    .cert-item { display: flex; align-items: center; gap: 12px; padding: 12px; background: white; border-radius: var(--radius); border: 1px solid var(--border-light); }
+  </style>
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><span class="material-symbols-outlined" style="font-size:22px">dentistry</span></div><span class="nav-logo-text">Lumina <span>Dental</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="doctor.html" class="nav-link active">Our Doctors</a>
+        <a href="blog.html" class="nav-link">Patient Resources</a>
+        <a href="emergency.html" class="nav-link" style="color:var(--emergency)">Emergency</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+919876543210" class="nav-phone"><span class="material-symbols-outlined">call</span>+91 98765 43210</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Book Now</a>
+      </div>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html" class="mobile-nav-link">Home <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="services.html" class="mobile-nav-link">Services <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="emergency.html" class="mobile-nav-link" style="color:var(--emergency)">🚨 Emergency <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="booking.html" class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center">Book Appointment</a>
+</nav>
+
+<section class="doctor-hero" aria-labelledby="doctors-title">
+  <div class="container">
+    <div class="section-label" style="background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.3);color:#67e8f9">Our Expert Team</div>
+    <h1 style="color:white;margin:12px 0 16px" id="doctors-title">Meet the Doctors Behind Your Best Smile</h1>
+    <p style="color:rgba(255,255,255,.7);max-width:600px;font-size:1.05rem">Our team of MDS-qualified specialists brings 40+ combined years of expertise — trained at India's top dental colleges and updated with the latest techniques annually.</p>
+    <div style="display:flex;gap:20px;flex-wrap:wrap;margin-top:28px">
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px">
+        <span class="material-symbols-outlined" style="color:#67e8f9">school</span>
+        <span style="font-size:.88rem;color:white;font-weight:600">All MDS / BDS Certified</span>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px">
+        <span class="material-symbols-outlined" style="color:#67e8f9">verified</span>
+        <span style="font-size:.88rem;color:white;font-weight:600">IDA & MCI Registered</span>
+      </div>
+      <div style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:14px 20px;display:flex;align-items:center;gap:10px">
+        <span class="material-symbols-outlined" style="color:#67e8f9">workspace_premium</span>
+        <span style="font-size:.88rem;color:white;font-weight:600">40+ Years Combined Experience</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section bg-white" aria-labelledby="team-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Specialist Team</div>
+      <h2 class="section-title" id="team-title">Our Lead Doctors</h2>
+      <p class="section-sub">Each specialist focuses on a specific area of dentistry, ensuring you get expert-level care for every treatment.</p>
+    </div>
+
+    <div class="grid-3 reveal">
+      <!-- Doctor 1 -->
+      <div class="doctor-card">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80" alt="Dr. Priya Sharma - General and Cosmetic Dentist at Lumina Dental Mumbai">
+          <div class="doctor-specialty-badge">General & Cosmetic</div>
+        </div>
+        <div class="doctor-body">
+          <div class="doctor-name">Dr. Priya Sharma</div>
+          <div class="doctor-title">BDS (Mumbai) · MDS Oral Medicine · 12 Years Experience</div>
+          <div class="doctor-credentials">
+            <span class="credential-badge">BDS — Grant Medical College</span>
+            <span class="credential-badge">MDS — Oral Medicine</span>
+            <span class="credential-badge">Laser Dentistry Certified</span>
+            <span class="credential-badge">IDA Member</span>
+          </div>
+          <div class="doctor-quote">"Every patient deserves a pain-free experience. My goal is to make dentistry something you look forward to, not dread."</div>
+          <div class="doctor-stats">
+            <div class="doctor-stat"><div class="doctor-stat-value">12</div><div class="doctor-stat-label">Years Exp.</div></div>
+            <div class="doctor-stat"><div class="doctor-stat-value">2,800+</div><div class="doctor-stat-label">Patients</div></div>
+            <div class="doctor-stat"><div class="doctor-stat-value">4.9★</div><div class="doctor-stat-label">Rating</div></div>
+          </div>
+          <a href="booking.html?doctor=priya" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px">Book with Dr. Priya</a>
+        </div>
+      </div>
+
+      <!-- Doctor 2 -->
+      <div class="doctor-card">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Dr. Rajesh Patel - Implantologist at Lumina Dental Mumbai">
+          <div class="doctor-specialty-badge">Implants & Surgery</div>
+        </div>
+        <div class="doctor-body">
+          <div class="doctor-name">Dr. Rajesh Patel</div>
+          <div class="doctor-title">BDS (Mumbai) · MDS Oral Surgery · 18 Years Experience</div>
+          <div class="doctor-credentials">
+            <span class="credential-badge">BDS — Nair Hospital Dental College</span>
+            <span class="credential-badge">MDS — Oral & Maxillofacial Surgery</span>
+            <span class="credential-badge">Nobel Biocare Implant Certified</span>
+            <span class="credential-badge">IDA Fellow</span>
+          </div>
+          <div class="doctor-quote">"A dental implant, done right, lasts a lifetime. I've helped over 500 patients regain their confidence with a complete smile."</div>
+          <div class="doctor-stats">
+            <div class="doctor-stat"><div class="doctor-stat-value">18</div><div class="doctor-stat-label">Years Exp.</div></div>
+            <div class="doctor-stat"><div class="doctor-stat-value">500+</div><div class="doctor-stat-label">Implants</div></div>
+            <div class="doctor-stat"><div class="doctor-stat-value">4.8★</div><div class="doctor-stat-label">Rating</div></div>
+          </div>
+          <a href="booking.html?doctor=rajesh" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px">Book with Dr. Rajesh</a>
+        </div>
+      </div>
+
+      <!-- Doctor 3 -->
+      <div class="doctor-card">
+        <div class="doctor-img">
+          <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80" alt="Dr. Ananya Iyer - Orthodontist at Lumina Dental Mumbai">
+          <div class="doctor-specialty-badge">Orthodontics</div>
+        </div>
+        <div class="doctor-body">
+          <div class="doctor-name">Dr. Ananya Iyer</div>
+          <div class="doctor-title">BDS (Chennai) · MDS Orthodontics · 10 Years Experience</div>
+          <div class="doctor-credentials">
+            <span class="credential-badge">BDS — Govt Dental College Mumbai</span>
+            <span class="credential-badge">MDS — Orthodontics</span>
+            <span class="credential-badge">Invisalign Certified Provider</span>
+            <span class="credential-badge">IAOI Member</span>
+          </div>
+          <div class="doctor-quote">"Straight teeth aren't just about aesthetics — proper alignment improves your entire oral health. I help patients of all ages achieve their best smile."</div>
+          <div class="doctor-stats">
+            <div class="doctor-stat"><div class="doctor-stat-value">10</div><div class="doctor-stat-label">Years Exp.</div></div>
+            <div class="doctor-stat"><div class="doctor-stat-value">800+</div><div class="doctor-stat-label">Cases</div></div>
+            <div class="doctor-stat"><div class="doctor-stat-value">5.0★</div><div class="doctor-stat-label">Rating</div></div>
+          </div>
+          <a href="booking.html?doctor=ananya" class="btn btn-primary" style="width:100%;justify-content:center;margin-top:16px">Book with Dr. Ananya</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Certifications -->
+<section class="section" style="background:var(--bg)" aria-labelledby="cert-title">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Credentials & Trust</div>
+      <h2 class="section-title" id="cert-title">Why You Can Trust Our Team</h2>
+      <p class="section-sub">Every doctor at Lumina Dental is certified, registered, and committed to ongoing education.</p>
+    </div>
+    <div class="grid-3 reveal">
+      <div class="cert-item"><span class="material-symbols-outlined" style="color:var(--primary);font-size:28px">school</span><div><strong>MDS Qualified Specialists</strong><p style="font-size:.82rem;margin:0">All our lead doctors hold an MDS degree from recognized Indian dental colleges.</p></div></div>
+      <div class="cert-item"><span class="material-symbols-outlined" style="color:var(--primary);font-size:28px">verified</span><div><strong>IDA & MCI Registered</strong><p style="font-size:.82rem;margin:0">Fully registered with the Indian Dental Association and Medical Council of India.</p></div></div>
+      <div class="cert-item"><span class="material-symbols-outlined" style="color:var(--primary);font-size:28px">workspace_premium</span><div><strong>ISO Certified Clinic</strong><p style="font-size:.82rem;margin:0">Our clinic follows ISO 9001:2015 standards for quality management and sterilization.</p></div></div>
+      <div class="cert-item"><span class="material-symbols-outlined" style="color:var(--primary);font-size:28px">science</span><div><strong>Continuous Education</strong><p style="font-size:.82rem;margin:0">Annual training at international conferences — ITI, ADA, and IDA symposiums.</p></div></div>
+      <div class="cert-item"><span class="material-symbols-outlined" style="color:var(--primary);font-size:28px">biotech</span><div><strong>Nobel Biocare & Straumann</strong><p style="font-size:.82rem;margin:0">Certified providers for Nobel Biocare and Straumann implant systems — global gold standard.</p></div></div>
+      <div class="cert-item"><span class="material-symbols-outlined" style="color:var(--primary);font-size:28px">health_and_safety</span><div><strong>Invisalign Certified</strong><p style="font-size:.82rem;margin:0">Official Invisalign provider — Dr. Ananya Iyer has completed 800+ Invisalign cases.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container" style="position:relative;z-index:1">
+    <h2>Ready to Meet Your Doctor?</h2>
+    <p>Book a consultation with any of our specialists. First consultation is free for new patients.</p>
+    <div class="cta-btns">
+      <a href="booking.html" class="btn btn-white btn-lg"><span class="material-symbols-outlined icon">calendar_month</span>Book Appointment</a>
+      <a href="tel:+919876543210" class="btn btn-outline-white btn-lg"><span class="material-symbols-outlined icon">call</span>Call +91 98765 43210</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:24px">
+      <div class="footer-logo"><div class="footer-logo-icon"><span class="material-symbols-outlined" style="font-size:22px">dentistry</span></div><span class="footer-logo-text">Lumina Dental</span></div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="booking.html" class="footer-link">Book</a>
+        <a href="emergency.html" class="footer-link">Emergency</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:rgba(255,255,255,.4)">© 2026 Lumina Dental Clinic · Bandra West, Mumbai · <a href="tel:+919876543210" style="color:var(--primary)">+91 98765 43210</a></p>
+  </div>
+</footer>
+
+<script src="js/components.js"></script>
+</body>
+</html>

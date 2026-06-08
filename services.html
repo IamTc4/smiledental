@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental Services Mumbai | Root Canal, Implants, Whitening | Lumina Dental</title>
+  <meta name="description" content="Complete dental services in Bandra, Mumbai: Root Canal Treatment, Dental Implants, Teeth Whitening, Braces, Pediatric Dentistry, and Emergency Care. Transparent pricing.">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <style>
+    .services-layout { display: grid; grid-template-columns: 240px 1fr; gap: 40px; align-items: start; }
+    .services-sidebar { position: sticky; top: 96px; background: white; border-radius: var(--radius-xl); padding: 20px; border: 1px solid var(--border-light); }
+    .services-sidebar h4 { font-size: .75rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: 12px; }
+    .sidebar-service-link { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius); font-size: .88rem; font-weight: 600; color: var(--text-body); transition: all .2s; cursor: pointer; }
+    .sidebar-service-link:hover, .sidebar-service-link.active { background: var(--accent); color: var(--primary); }
+    .sidebar-service-link .material-symbols-outlined { font-size: 18px; color: var(--primary); }
+    .service-detail { background: white; border-radius: var(--radius-xl); padding: 40px; border: 1px solid var(--border-light); margin-bottom: 24px; scroll-margin-top: 100px; }
+    .service-detail-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 28px; }
+    .service-detail-icon { width: 64px; height: 64px; border-radius: var(--radius-lg); background: var(--accent); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 30px; flex-shrink: 0; }
+    .service-detail-title { font-size: 1.5rem; font-weight: 900; margin-bottom: 6px; }
+    .service-meta { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 20px; }
+    .service-meta-item { display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1px solid var(--border-light); border-radius: var(--radius-full); padding: 5px 14px; font-size: .8rem; font-weight: 700; color: var(--text-muted); }
+    .service-meta-item .material-symbols-outlined { font-size: 16px; color: var(--primary); }
+    .pain-meter { display: flex; gap: 4px; margin-top: 4px; }
+    .pain-dot { width: 10px; height: 10px; border-radius: 50%; }
+    .service-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+    .service-feature { display: flex; align-items: center; gap: 8px; font-size: .88rem; }
+    .service-feature .material-symbols-outlined { font-size: 18px; color: var(--success); }
+    .service-faq { margin-top: 24px; }
+    .service-cta { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+    @media(max-width:768px){ .services-layout { grid-template-columns: 1fr; } .services-sidebar { display: none; } .service-features { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><span class="material-symbols-outlined" style="font-size:22px">dentistry</span></div><span class="nav-logo-text">Lumina <span>Dental</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link active">Services</a>
+        <a href="doctor.html" class="nav-link">Our Doctors</a>
+        <a href="blog.html" class="nav-link">Patient Resources</a>
+        <a href="emergency.html" class="nav-link" style="color:var(--emergency)">Emergency</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+919876543210" class="nav-phone"><span class="material-symbols-outlined">call</span>+91 98765 43210</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Book Now</a>
+      </div>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html" class="mobile-nav-link">Home <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="doctor.html" class="mobile-nav-link">Our Doctors <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="emergency.html" class="mobile-nav-link" style="color:var(--emergency)">🚨 Emergency <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="booking.html" class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center">Book Appointment</a>
+</nav>
+
+<!-- Services Hero -->
+<section style="background:linear-gradient(135deg,var(--secondary),#1e293b);padding:calc(var(--header-h) + 48px) 0 64px;color:white">
+  <div class="container">
+    <div class="section-label" style="background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.3);color:#67e8f9">Our Services</div>
+    <h1 style="color:white;margin:12px 0 16px">Comprehensive Dental Care</h1>
+    <p style="color:rgba(255,255,255,.7);max-width:600px;font-size:1.05rem">From routine checkups to complex implant surgeries — all under one roof with transparent pricing and no hidden fees.</p>
+    <div style="display:flex;gap:12px;margin-top:28px;flex-wrap:wrap">
+      <a href="booking.html" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Appointment</a>
+      <a href="tel:+919876543210" class="btn btn-secondary" style="border-color:rgba(255,255,255,.2);color:white">Call for Free Consultation</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-sm" style="background:var(--bg)">
+  <div class="container">
+    <div class="services-layout">
+      <!-- Sidebar Nav -->
+      <aside class="services-sidebar">
+        <h4>Jump to Service</h4>
+        <div onclick="scrollTo('general')" class="sidebar-service-link active"><span class="material-symbols-outlined">dentistry</span>General Dentistry</div>
+        <div onclick="scrollTo('rct')" class="sidebar-service-link"><span class="material-symbols-outlined">healing</span>Root Canal (RCT)</div>
+        <div onclick="scrollTo('whitening')" class="sidebar-service-link"><span class="material-symbols-outlined">auto_fix_high</span>Teeth Whitening</div>
+        <div onclick="scrollTo('implants')" class="sidebar-service-link"><span class="material-symbols-outlined">biotech</span>Dental Implants</div>
+        <div onclick="scrollTo('braces')" class="sidebar-service-link"><span class="material-symbols-outlined">straighten</span>Braces & Aligners</div>
+        <div onclick="scrollTo('pediatric')" class="sidebar-service-link"><span class="material-symbols-outlined">child_care</span>Pediatric Dentistry</div>
+        <div onclick="scrollTo('cosmetic')" class="sidebar-service-link"><span class="material-symbols-outlined">auto_awesome</span>Cosmetic Dentistry</div>
+        <div onclick="scrollTo('gum')" class="sidebar-service-link"><span class="material-symbols-outlined">local_hospital</span>Gum Treatment</div>
+        <div onclick="scrollTo('surgery')" class="sidebar-service-link"><span class="material-symbols-outlined">surgical</span>Oral Surgery</div>
+        <div onclick="scrollTo('emergency')" class="sidebar-service-link" style="color:var(--emergency)"><span class="material-symbols-outlined" style="color:var(--emergency)">emergency</span>Emergency Care</div>
+      </aside>
+
+      <!-- Services Content -->
+      <main>
+        <!-- General Dentistry -->
+        <div class="service-detail" id="general">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">dentistry</span></div>
+            <div>
+              <h2 class="service-detail-title">General Dentistry</h2>
+              <p style="color:var(--text-muted)">Routine preventive care to keep your teeth and gums healthy for life.</p>
+            </div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹300 – ₹2,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>30–60 min</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">sentiment_satisfied</span>Pain Level: <div class="pain-meter"><div class="pain-dot" style="background:#22c55e"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div></div></div>
+          </div>
+          <p>General dentistry forms the foundation of good oral health. Our comprehensive checkups use digital X-rays to detect cavities, gum disease, and other issues early — before they become expensive problems.</p>
+          <div class="service-features">
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Comprehensive oral examination</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Digital X-rays (low radiation)</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Professional scaling & cleaning</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Tooth-colored fillings</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Fluoride treatment</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Oral hygiene counseling</div>
+          </div>
+          <div class="service-faq">
+            <div class="faq-item"><button class="faq-question">How often should I visit the dentist?<span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer"><div class="faq-answer-inner">Most dentists recommend checkups every 6 months. If you have gum disease, cavities, or other issues, we may recommend visits every 3–4 months. Children should start visiting as soon as their first tooth appears.</div></div></div>
+            <div class="faq-item"><button class="faq-question">Does teeth cleaning hurt?<span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer"><div class="faq-answer-inner">Professional cleaning is generally painless. You may feel slight pressure or sensitivity, especially if you haven't had a cleaning in a while. If you have sensitive teeth, let us know before we start.</div></div></div>
+          </div>
+          <div class="service-cta">
+            <a href="booking.html?service=general" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Checkup</a>
+            <a href="tel:+919876543210" class="btn btn-secondary">Call for Info</a>
+          </div>
+        </div>
+
+        <!-- Root Canal -->
+        <div class="service-detail" id="rct">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">healing</span></div>
+            <div>
+              <h2 class="service-detail-title">Root Canal Treatment (RCT)</h2>
+              <p style="color:var(--text-muted)">Save your natural tooth. Modern RCT is virtually painless.</p>
+            </div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹3,000 – ₹8,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>60–90 min · 1–2 sessions</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">sentiment_neutral</span>Pain Level: <div class="pain-meter"><div class="pain-dot" style="background:#f59e0b"></div><div class="pain-dot" style="background:#f59e0b"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div></div></div>
+          </div>
+          <p>Root Canal Treatment removes infected pulp from inside the tooth, relieves pain, and saves the tooth from extraction. With modern anesthesia techniques, most patients report the procedure feels no worse than getting a filling.</p>
+          <div class="service-features">
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Advanced local anesthesia (virtually painless)</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Rotary endodontics for precision</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Digital X-rays for accurate diagnosis</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Biocompatible filling materials</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Post-RCT crown available same day</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>EMI options available</div>
+          </div>
+          <div class="service-faq">
+            <div class="faq-item"><button class="faq-question">Is root canal treatment painful?<span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer"><div class="faq-answer-inner">With modern anesthesia, you should feel little to no pain during the procedure. The tooth is completely numbed before treatment begins. You may feel mild soreness 1–2 days after, which is managed easily with over-the-counter pain medication.</div></div></div>
+            <div class="faq-item"><button class="faq-question">How many sessions does RCT take?<span class="material-symbols-outlined faq-icon">expand_more</span></button><div class="faq-answer"><div class="faq-answer-inner">Most root canals are completed in 1–2 sessions of 60–90 minutes each. Front teeth typically need 1 session, while molars with multiple canals may need 2. We try to complete treatment in as few visits as possible.</div></div></div>
+            <div class="faq-item"><button class="faq-question">Is RCT better than extraction?<span class="material-sounds-outlined faq-icon">expand_more</span></button><div class="faq-answer"><div class="faq-answer-inner">Almost always yes. Keeping your natural tooth is always the best option. Natural teeth function better for biting and chewing. Once extracted, you need an implant or bridge to replace it — both more expensive than RCT.</div></div></div>
+          </div>
+          <div class="service-cta">
+            <a href="booking.html?service=rct" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book RCT Consult</a>
+            <a href="emergency.html" class="btn btn-emergency">Tooth Pain? Emergency Help</a>
+          </div>
+        </div>
+
+        <!-- Teeth Whitening -->
+        <div class="service-detail" id="whitening">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">auto_fix_high</span></div>
+            <div>
+              <h2 class="service-detail-title">Teeth Whitening</h2>
+              <p style="color:var(--text-muted)">Up to 8 shades whiter in just one hour — laser in-chair treatment.</p>
+            </div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹5,000 – ₹12,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>60 min (in-chair)</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">sentiment_satisfied</span>Pain Level: <div class="pain-meter"><div class="pain-dot" style="background:#22c55e"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div></div></div>
+          </div>
+          <p>Our in-chair laser whitening uses professional-grade bleaching agents activated by LED light. Results: up to 8 shades whiter teeth in a single 60-minute session. Safe for enamel and long-lasting with proper care.</p>
+          <div class="service-features">
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Up to 8 shades whiter in 1 hour</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Safe, professional-grade gel</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Enamel-safe LED activation</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Take-home kit available (₹2,000–4,000)</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Results last 12–18 months</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Free post-care instructions</div>
+          </div>
+          <div class="service-cta">
+            <a href="booking.html?service=whitening" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Whitening Session</a>
+          </div>
+        </div>
+
+        <!-- Implants -->
+        <div class="service-detail" id="implants">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">biotech</span></div>
+            <div>
+              <h2 class="service-detail-title">Dental Implants</h2>
+              <p style="color:var(--text-muted)">The permanent solution for missing teeth. Lasts a lifetime.</p>
+            </div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹30,000 – ₹60,000 per tooth</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>Multi-session (3–6 months total)</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">sentiment_neutral</span>Pain Level: <div class="pain-meter"><div class="pain-dot" style="background:#f59e0b"></div><div class="pain-dot" style="background:#f59e0b"></div><div class="pain-dot" style="background:#f59e0b"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div></div></div>
+          </div>
+          <p>A dental implant is a titanium post surgically placed in the jawbone, mimicking a natural tooth root. A crown is placed on top. Implants look, feel, and function exactly like natural teeth — and with proper care, they can last 20–25 years.</p>
+          <div class="service-features">
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Nobel Biocare & Straumann implants</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>3D CBCT scan planning</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Single tooth to full arch available</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Zirconia crown option</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>EMI from ₹2,500/month</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>5-year warranty on implant body</div>
+          </div>
+          <div class="service-cta">
+            <a href="booking.html?service=implant" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Free Implant Consult</a>
+          </div>
+        </div>
+
+        <!-- Braces -->
+        <div class="service-detail" id="braces">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">straighten</span></div>
+            <div>
+              <h2 class="service-detail-title">Braces & Invisalign Aligners</h2>
+              <p style="color:var(--text-muted)">Straight teeth at any age — metal braces or invisible aligners.</p>
+            </div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹25,000 – ₹80,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>12–24 months treatment</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">sentiment_satisfied</span>Pain Level: <div class="pain-meter"><div class="pain-dot" style="background:#22c55e"></div><div class="pain-dot" style="background:#f59e0b"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div></div></div>
+          </div>
+          <p>We offer traditional metal braces (₹25,000–45,000), ceramic braces (₹35,000–55,000), and Invisalign clear aligners (₹60,000–80,000). Dr. Ananya Iyer is an official Invisalign certified provider with 800+ cases.</p>
+          <div class="service-features">
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Free orthodontic consultation</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Metal, ceramic, or Invisalign</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Teen and adult braces available</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Monthly adjustment appointments</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Free retainers after treatment</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>No-cost EMI available</div>
+          </div>
+          <div class="service-cta">
+            <a href="booking.html?service=braces" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Free Ortho Consultation</a>
+          </div>
+        </div>
+
+        <!-- Pediatric -->
+        <div class="service-detail" id="pediatric">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">child_care</span></div>
+            <div>
+              <h2 class="service-detail-title">Pediatric Dentistry</h2>
+              <p style="color:var(--text-muted)">Gentle, fun dental care for children — building healthy habits early.</p>
+            </div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹400 – ₹3,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>30–45 min</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">sentiment_very_satisfied</span>Pain Level: <div class="pain-meter"><div class="pain-dot" style="background:#22c55e"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div><div class="pain-dot" style="background:#e2e8f0"></div></div></div>
+          </div>
+          <p>Our child-friendly clinic is designed to make dental visits fun and stress-free. We use a "tell-show-do" approach, giving children time to understand each step before it happens. Most kids leave excited to come back!</p>
+          <div class="service-features">
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Child-friendly, colorful environment</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>iPad entertainment during treatment</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Fluoride treatments & sealants</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>First visit from baby's first tooth</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>No-fear technique (tell-show-do)</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Sticker rewards for brave kids! 🌟</div>
+          </div>
+          <div class="service-cta">
+            <a href="booking.html?service=pediatric" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book for Your Child</a>
+          </div>
+        </div>
+
+        <!-- Cosmetic -->
+        <div class="service-detail" id="cosmetic">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">auto_awesome</span></div>
+            <div>
+              <h2 class="service-detail-title">Cosmetic Dentistry</h2>
+              <p style="color:var(--text-muted)">Transform your smile with veneers, bonding, and smile design.</p>
+            </div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹5,000 – ₹50,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>1–3 sessions</div>
+          </div>
+          <p>Our cosmetic services include porcelain veneers, dental bonding, smile makeovers, gum contouring, and composite veneers. Dr. Priya Sharma specializes in smile design using digital planning software.</p>
+          <div class="service-features">
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Digital smile design preview</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Porcelain & composite veneers</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Dental bonding (chips/gaps)</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Gum contouring (laser)</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Complete smile makeover</div>
+            <div class="service-feature"><span class="material-symbols-outlined">check_circle</span>Before/after 3D simulation</div>
+          </div>
+          <div class="service-cta">
+            <a href="booking.html?service=cosmetic" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Smile Design Consult</a>
+          </div>
+        </div>
+
+        <!-- Gum Treatment -->
+        <div class="service-detail" id="gum">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">local_hospital</span></div>
+            <div><h2 class="service-detail-title">Gum Treatment (Periodontics)</h2><p style="color:var(--text-muted)">Treat and prevent gum disease before it damages your teeth and health.</p></div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹1,500 – ₹15,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>1–3 sessions</div>
+          </div>
+          <p>Gum disease (periodontitis) affects 90% of Indian adults and is the #1 cause of tooth loss in adults over 40. It's also linked to heart disease and diabetes. We treat it with scaling, root planing, and laser gum therapy.</p>
+          <div class="service-cta">
+            <a href="booking.html?service=gum" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Gum Assessment</a>
+          </div>
+        </div>
+
+        <!-- Oral Surgery -->
+        <div class="service-detail" id="surgery">
+          <div class="service-detail-header">
+            <div class="service-detail-icon"><span class="material-symbols-outlined" style="font-size:30px">surgical</span></div>
+            <div><h2 class="service-detail-title">Oral Surgery & Extractions</h2><p style="color:var(--text-muted)">Simple and surgical extractions including wisdom teeth removal.</p></div>
+          </div>
+          <div class="service-meta">
+            <div class="service-meta-item"><span class="material-symbols-outlined">payments</span>₹500 – ₹8,000</div>
+            <div class="service-meta-item"><span class="material-symbols-outlined">schedule</span>30–90 min</div>
+          </div>
+          <p>From simple extractions (₹500–1,500) to complex surgical removal of impacted wisdom teeth (₹3,000–8,000). Dr. Rajesh Patel is our oral surgery specialist with 18 years of experience. Post-op instructions provided on WhatsApp.</p>
+          <div class="service-cta">
+            <a href="booking.html?service=surgery" class="btn btn-primary"><span class="material-symbols-outlined icon">calendar_month</span>Book Extraction</a>
+          </div>
+        </div>
+
+        <!-- Emergency -->
+        <div class="service-detail" id="emergency" style="border:2px solid var(--emergency)">
+          <div class="service-detail-header">
+            <div class="service-detail-icon" style="background:#fee2e2;color:var(--emergency)"><span class="material-symbols-outlined" style="font-size:30px">emergency</span></div>
+            <div><h2 class="service-detail-title" style="color:var(--emergency)">Emergency Dental Care</h2><p style="color:var(--text-muted)">24/7 emergency dental services in Bandra, Mumbai.</p></div>
+          </div>
+          <p>Severe toothache? Broken tooth? Dental abscess? We provide immediate care around the clock. Call us at <strong><a href="tel:+919876543210" style="color:var(--emergency)">+91 98765 43210</a></strong> for instant help.</p>
+          <div class="service-cta">
+            <a href="tel:+919876543210" class="btn btn-emergency btn-lg"><span class="material-symbols-outlined icon">call</span>Call Emergency Now</a>
+            <a href="emergency.html" class="btn btn-secondary">Emergency Triage Tool</a>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<script src="js/components.js"></script>
+<script>
+  function scrollTo(id) {
+    document.getElementById(id)?.scrollIntoView({ behavior:'smooth', block:'start' });
+    document.querySelectorAll('.sidebar-service-link').forEach(l => l.classList.remove('active'));
+    event.target.classList.add('active');
+  }
+  // Sidebar scroll spy
+  window.addEventListener('scroll', () => {
+    const sections = ['general','rct','whitening','implants','braces','pediatric','cosmetic','gum','surgery','emergency'];
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= 120 && rect.bottom > 120) {
+        document.querySelectorAll('.sidebar-service-link').forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`[onclick="scrollTo('${id}')"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  });
+</script>
+</body>
+</html>

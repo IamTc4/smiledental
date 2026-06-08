@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Appointment | Lumina Dental Clinic Mumbai</title>
+  <meta name="description" content="Book your dental appointment online at Lumina Dental Clinic in Bandra, Mumbai. Choose your service, pick a time slot, and get instant WhatsApp confirmation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+
+  <style>
+    .booking-page { padding-top: var(--header-h); min-height: 100vh; background: var(--bg); }
+    .booking-hero { background: linear-gradient(135deg, var(--secondary) 0%, #1e293b 100%); padding: 48px 0 64px; color: white; }
+    .booking-hero h1 { color: white; font-size: clamp(1.8rem,4vw,2.6rem); margin-bottom: 12px; }
+    .booking-hero p { color: rgba(255,255,255,.7); font-size: 1.05rem; }
+    .booking-hero-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+    /* Stepper */
+    .stepper { display: flex; align-items: center; gap: 0; margin-bottom: 40px; }
+    .step { display: flex; align-items: center; gap: 10px; flex: 1; }
+    .step-circle {
+      width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--border);
+      background: white; color: var(--text-muted); display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: .9rem; font-family: var(--font-display); flex-shrink: 0;
+      transition: all .3s ease;
+    }
+    .step.active .step-circle { background: var(--primary); border-color: var(--primary); color: white; }
+    .step.done .step-circle { background: var(--success); border-color: var(--success); color: white; }
+    .step-label { font-size: .8rem; font-weight: 700; color: var(--text-muted); transition: color .3s; }
+    .step.active .step-label { color: var(--primary); }
+    .step.done .step-label { color: var(--success); }
+    .step-connector { flex: 1; height: 2px; background: var(--border); margin: 0 8px; transition: background .3s; }
+    .step.done + .step-connector { background: var(--success); }
+
+    /* Service picker */
+    .service-picker { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+    .service-pick-card {
+      border: 2px solid var(--border-light); border-radius: var(--radius-lg); padding: 18px 14px;
+      cursor: pointer; transition: all .2s; text-align: center; background: white;
+    }
+    .service-pick-card:hover { border-color: var(--primary); background: var(--accent); }
+    .service-pick-card.selected { border-color: var(--primary); background: var(--accent); box-shadow: 0 0 0 3px var(--primary-glow); }
+    .service-pick-icon { font-size: 32px; margin-bottom: 8px; display: block; }
+    .service-pick-name { font-weight: 800; font-size: .9rem; color: var(--secondary); margin-bottom: 4px; }
+    .service-pick-duration { font-size: .75rem; color: var(--text-muted); }
+    .service-pick-price { font-size: .8rem; font-weight: 700; color: var(--primary); margin-top: 6px; }
+
+    /* Calendar */
+    .booking-calendar { background: white; border: 1px solid var(--border-light); border-radius: var(--radius-xl); overflow: hidden; }
+    .bc-header { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border-bottom: 1px solid var(--border-light); }
+    .bc-month { font-family: var(--font-display); font-weight: 800; font-size: 1rem; color: var(--secondary); }
+    .bc-nav { width: 36px; height: 36px; border-radius: 9px; background: var(--bg); border: 1px solid var(--border-light); color: var(--secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 20px; transition: all .2s; }
+    .bc-nav:hover { background: var(--primary); color: white; border-color: var(--primary); }
+    .bc-grid { display: grid; grid-template-columns: repeat(7,1fr); }
+    .bc-day-name { padding: 10px 4px; font-size: .72rem; font-weight: 800; text-align: center; color: var(--text-muted); text-transform: uppercase; }
+    .bc-day {
+      aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+      font-size: .85rem; color: var(--secondary); border-radius: 9px;
+      cursor: pointer; transition: all .2s; font-weight: 600; margin: 2px;
+    }
+    .bc-day:hover:not(.disabled):not(.past) { background: var(--accent); color: var(--primary); }
+    .bc-day.today { color: var(--primary); font-weight: 900; }
+    .bc-day.selected { background: var(--primary); color: white; }
+    .bc-day.disabled, .bc-day.past { color: var(--border); cursor: default; }
+    .bc-day.has-slots { position: relative; }
+    .bc-day.has-slots::after { content: ''; position: absolute; bottom: 2px; width: 5px; height: 5px; border-radius: 50%; background: var(--success); }
+    .bc-day.empty { cursor: default; }
+
+    /* Time slots */
+    .slots-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .time-slot {
+      border: 1.5px solid var(--border-light); border-radius: 9px; padding: 10px 8px;
+      text-align: center; font-size: .82rem; font-weight: 700; cursor: pointer;
+      transition: all .2s; background: white; color: var(--secondary);
+    }
+    .time-slot:hover:not(.booked) { border-color: var(--primary); color: var(--primary); background: var(--accent); }
+    .time-slot.selected { background: var(--primary); border-color: var(--primary); color: white; }
+    .time-slot.booked { background: var(--bg); color: var(--border); cursor: not-allowed; text-decoration: line-through; }
+    .time-slot small { display: block; font-size: .65rem; font-weight: 500; margin-top: 2px; }
+
+    /* Doctor cards */
+    .doctor-pick-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+    .doctor-pick-card {
+      border: 2px solid var(--border-light); border-radius: var(--radius-lg); padding: 16px;
+      cursor: pointer; transition: all .2s; display: flex; align-items: center; gap: 12px; background: white;
+    }
+    .doctor-pick-card:hover { border-color: var(--primary); }
+    .doctor-pick-card.selected { border-color: var(--primary); background: var(--accent); }
+    .doctor-pick-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .doctor-pick-name { font-weight: 800; font-size: .88rem; color: var(--secondary); }
+    .doctor-pick-spec { font-size: .72rem; color: var(--text-muted); }
+
+    /* Booking sidebar */
+    .booking-sidebar { position: sticky; top: 88px; }
+    .booking-summary { background: white; border: 1px solid var(--border-light); border-radius: var(--radius-xl); padding: 24px; }
+    .booking-summary-title { font-family: var(--font-display); font-weight: 800; font-size: 1rem; margin-bottom: 20px; color: var(--secondary); display: flex; align-items: center; gap: 8px; }
+    .booking-summary-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border-light); }
+    .booking-summary-item:last-of-type { border-bottom: none; }
+    .summary-icon { width: 36px; height: 36px; border-radius: 9px; background: var(--accent); color: var(--primary); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+    .summary-label { font-size: .75rem; color: var(--text-muted); font-weight: 600; }
+    .summary-value { font-size: .9rem; font-weight: 700; color: var(--secondary); }
+    .summary-empty { color: var(--border); font-style: italic; font-weight: 400; }
+
+    .deposit-box { background: linear-gradient(135deg, #fef3c7, #fde68a); border: 1px solid #fbbf24; border-radius: var(--radius-lg); padding: 16px; margin-top: 16px; }
+    .deposit-box-title { font-weight: 800; font-size: .85rem; color: #92400e; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .deposit-box-desc { font-size: .78rem; color: #92400e; opacity: .8; line-height: 1.5; }
+    .deposit-amount { font-family: var(--font-display); font-weight: 900; font-size: 1.4rem; color: #92400e; }
+
+    /* Confirmation */
+    .confirmation-card {
+      background: white; border-radius: var(--radius-xl); padding: 48px;
+      text-align: center; border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+    }
+    .confirmation-icon { width: 80px; height: 80px; border-radius: 50%; background: #dcfce7; color: var(--success); display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 24px; }
+    .whatsapp-preview { background: #075E54; border-radius: 16px; padding: 16px 20px; text-align: left; margin: 24px 0; }
+    .wa-msg { background: #DCF8C6; border-radius: 12px; padding: 14px 16px; font-size: .88rem; line-height: 1.6; color: #111; max-width: 320px; margin-left: auto; }
+    .wa-time { text-align: right; font-size: .7rem; color: #555; margin-top: 6px; }
+
+    /* Panel animation */
+    .booking-panel { display: none; }
+    .booking-panel.active { display: block; animation: fadeInUp .3s ease; }
+
+    @media(max-width:768px){
+      .service-picker { grid-template-columns: repeat(2,1fr); }
+      .slots-grid { grid-template-columns: repeat(3,1fr); }
+      .doctor-pick-grid { grid-template-columns: 1fr; }
+      .booking-layout { flex-direction: column; }
+    }
+    @media(max-width:480px){
+      .service-picker { grid-template-columns: 1fr 1fr; }
+      .slots-grid { grid-template-columns: repeat(3,1fr); }
+      .stepper .step-label { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-icon"><span class="material-symbols-outlined" style="font-size:22px">dentistry</span></div>
+        <span class="nav-logo-text">Lumina <span>Dental</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="doctor.html" class="nav-link">Our Doctors</a>
+        <a href="blog.html" class="nav-link">Patient Resources</a>
+        <a href="emergency.html" class="nav-link" style="color:var(--emergency)">Emergency</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+919876543210" class="nav-phone"><span class="material-symbols-outlined">call</span>+91 98765 43210</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Book Now</a>
+      </div>
+      <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html" class="mobile-nav-link">Home <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="services.html" class="mobile-nav-link">Services <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="emergency.html" class="mobile-nav-link" style="color:var(--emergency)">🚨 Emergency <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="tel:+919876543210" class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center">Call +91 98765 43210</a>
+</nav>
+
+<div class="booking-page">
+  <!-- Hero -->
+  <div class="booking-hero">
+    <div class="container">
+      <div class="booking-hero-inner">
+        <div>
+          <div class="section-label" style="color:#67e8f9;background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.3)">Online Booking</div>
+          <h1>Book Your Appointment</h1>
+          <p>Takes less than 2 minutes · WhatsApp confirmation · Free cancellation up to 2 hours before</p>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px">
+            <span class="material-symbols-outlined" style="color:#4ade80;font-size:20px">check_circle</span>
+            <span style="font-size:.85rem;color:rgba(255,255,255,.85);font-weight:600">Free first consultation</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px">
+            <span class="material-symbols-outlined" style="color:#fbbf24;font-size:20px">payments</span>
+            <span style="font-size:.85rem;color:rgba(255,255,255,.85);font-weight:600">EMI available</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:12px 16px">
+            <span class="material-symbols-outlined" style="color:#67e8f9;font-size:20px">smart_toy</span>
+            <span style="font-size:.85rem;color:rgba(255,255,255,.85);font-weight:600">AI-confirmed in 30 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Form -->
+  <div class="container" style="padding-top:40px;padding-bottom:80px">
+    <!-- Stepper -->
+    <div class="stepper" id="stepper">
+      <div class="step active" id="step-1">
+        <div class="step-circle" id="circle-1">1</div>
+        <div class="step-label">Service</div>
+      </div>
+      <div class="step-connector" id="conn-1"></div>
+      <div class="step" id="step-2">
+        <div class="step-circle" id="circle-2">2</div>
+        <div class="step-label">Doctor & Time</div>
+      </div>
+      <div class="step-connector" id="conn-2"></div>
+      <div class="step" id="step-3">
+        <div class="step-circle" id="circle-3">3</div>
+        <div class="step-label">Your Details</div>
+      </div>
+      <div class="step-connector" id="conn-3"></div>
+      <div class="step" id="step-4">
+        <div class="step-circle" id="circle-4">✓</div>
+        <div class="step-label">Confirmed</div>
+      </div>
+    </div>
+
+    <div style="display:flex;gap:32px;align-items:flex-start" class="booking-layout">
+      <!-- Main booking area -->
+      <div style="flex:1;min-width:0">
+
+        <!-- Panel 1: Service Selection -->
+        <div class="booking-panel active card" id="panel-1">
+          <h3 style="margin-bottom:6px">Select Your Treatment</h3>
+          <p style="margin-bottom:24px;font-size:.9rem">Choose the service you need. Not sure? Our AI will help suggest the right one.</p>
+          <div class="service-picker" id="servicePicker">
+            <div class="service-pick-card" data-service="General Checkup" data-duration="30–45 min" data-price="₹300–500">
+              <span class="service-pick-icon">🦷</span>
+              <div class="service-pick-name">General Checkup</div>
+              <div class="service-pick-duration">30–45 min</div>
+              <div class="service-pick-price">₹300–500</div>
+            </div>
+            <div class="service-pick-card" data-service="Teeth Cleaning" data-duration="45–60 min" data-price="₹800–1500">
+              <span class="service-pick-icon">✨</span>
+              <div class="service-pick-name">Teeth Cleaning</div>
+              <div class="service-pick-duration">45–60 min</div>
+              <div class="service-pick-price">₹800–1500</div>
+            </div>
+            <div class="service-pick-card" data-service="Root Canal (RCT)" data-duration="60–90 min" data-price="₹3,000–8,000">
+              <span class="service-pick-icon">⚡</span>
+              <div class="service-pick-name">Root Canal (RCT)</div>
+              <div class="service-pick-duration">60–90 min</div>
+              <div class="service-pick-price">₹3,000–8,000</div>
+            </div>
+            <div class="service-pick-card" data-service="Teeth Whitening" data-duration="60 min" data-price="₹5,000–12,000">
+              <span class="service-pick-icon">🌟</span>
+              <div class="service-pick-name">Teeth Whitening</div>
+              <div class="service-pick-duration">60 min</div>
+              <div class="service-pick-price">₹5,000–12,000</div>
+            </div>
+            <div class="service-pick-card" data-service="Dental Implant" data-duration="Multi-session" data-price="₹30,000–60,000">
+              <span class="service-pick-icon">🔩</span>
+              <div class="service-pick-name">Dental Implant</div>
+              <div class="service-pick-duration">Multi-session</div>
+              <div class="service-pick-price">₹30,000–60,000</div>
+            </div>
+            <div class="service-pick-card" data-service="Braces / Aligners" data-duration="Consultation: 30 min" data-price="₹25,000–80,000">
+              <span class="service-pick-icon">📐</span>
+              <div class="service-pick-name">Braces / Aligners</div>
+              <div class="service-pick-duration">Consultation: 30 min</div>
+              <div class="service-pick-price">₹25,000–80,000</div>
+            </div>
+            <div class="service-pick-card" data-service="Pediatric Dentistry" data-duration="30–45 min" data-price="₹400–1,000">
+              <span class="service-pick-icon">👶</span>
+              <div class="service-pick-name">Pediatric Dentistry</div>
+              <div class="service-pick-duration">30–45 min</div>
+              <div class="service-pick-price">₹400–1,000</div>
+            </div>
+            <div class="service-pick-card" data-service="Cosmetic Dentistry" data-duration="Consultation: 30 min" data-price="₹5,000–50,000">
+              <span class="service-pick-icon">💎</span>
+              <div class="service-pick-name">Cosmetic Dentistry</div>
+              <div class="service-pick-duration">Consultation: 30 min</div>
+              <div class="service-pick-price">₹5,000–50,000</div>
+            </div>
+            <div class="service-pick-card" data-service="Emergency Care" data-duration="Immediate" data-price="₹500–3,000" style="border-color:var(--emergency);background:#fff5f5">
+              <span class="service-pick-icon">🚨</span>
+              <div class="service-pick-name" style="color:var(--emergency)">Emergency Care</div>
+              <div class="service-pick-duration">Immediate</div>
+              <div class="service-pick-price" style="color:var(--emergency)">₹500–3,000</div>
+            </div>
+          </div>
+          <div style="margin-top:28px;display:flex;justify-content:flex-end">
+            <button class="btn btn-primary" id="toStep2" disabled>
+              Continue <span class="material-symbols-outlined icon">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 2: Doctor & Time -->
+        <div class="booking-panel card" id="panel-2">
+          <h3 style="margin-bottom:6px">Choose Doctor & Time</h3>
+          <p style="margin-bottom:24px;font-size:.9rem">Pick your preferred dentist and available time slot.</p>
+
+          <h4 style="margin-bottom:14px;font-size:.9rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Select Doctor</h4>
+          <div class="doctor-pick-grid" id="doctorPicker" style="margin-bottom:28px">
+            <div class="doctor-pick-card selected" data-doctor="Dr. Priya Sharma">
+              <img src="https://i.pravatar.cc/100?img=47" alt="Dr. Priya Sharma" class="doctor-pick-avatar">
+              <div>
+                <div class="doctor-pick-name">Dr. Priya Sharma</div>
+                <div class="doctor-pick-spec">General & Cosmetic</div>
+              </div>
+            </div>
+            <div class="doctor-pick-card" data-doctor="Dr. Rajesh Patel">
+              <img src="https://i.pravatar.cc/100?img=68" alt="Dr. Rajesh Patel" class="doctor-pick-avatar">
+              <div>
+                <div class="doctor-pick-name">Dr. Rajesh Patel</div>
+                <div class="doctor-pick-spec">Implants & Surgery</div>
+              </div>
+            </div>
+            <div class="doctor-pick-card" data-doctor="Dr. Ananya Iyer">
+              <img src="https://i.pravatar.cc/100?img=29" alt="Dr. Ananya Iyer" class="doctor-pick-avatar">
+              <div>
+                <div class="doctor-pick-name">Dr. Ananya Iyer</div>
+                <div class="doctor-pick-spec">Orthodontics</div>
+              </div>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom:14px;font-size:.9rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Select Date</h4>
+          <div class="booking-calendar" style="margin-bottom:24px" id="bookingCalendar">
+            <div class="bc-header">
+              <button class="bc-nav" id="calPrev"><span class="material-symbols-outlined">chevron_left</span></button>
+              <div class="bc-month" id="calMonth">June 2026</div>
+              <button class="bc-nav" id="calNext"><span class="material-symbols-outlined">chevron_right</span></button>
+            </div>
+            <div class="bc-grid">
+              <div class="bc-day-name">Sun</div><div class="bc-day-name">Mon</div><div class="bc-day-name">Tue</div>
+              <div class="bc-day-name">Wed</div><div class="bc-day-name">Thu</div><div class="bc-day-name">Fri</div><div class="bc-day-name">Sat</div>
+            </div>
+            <div class="bc-grid" id="calDays" style="padding:8px"></div>
+          </div>
+
+          <div id="slotsSection" style="display:none">
+            <h4 style="margin-bottom:14px;font-size:.9rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Available Time Slots — <span id="selectedDateLabel">-</span></h4>
+            <div class="slots-grid" id="slotsGrid"></div>
+          </div>
+
+          <div style="margin-top:28px;display:flex;gap:12px;justify-content:space-between">
+            <button class="btn btn-secondary" id="backTo1"><span class="material-symbols-outlined icon">arrow_back</span> Back</button>
+            <button class="btn btn-primary" id="toStep3" disabled>Continue <span class="material-symbols-outlined icon">arrow_forward</span></button>
+          </div>
+        </div>
+
+        <!-- Panel 3: Patient Details -->
+        <div class="booking-panel card" id="panel-3">
+          <h3 style="margin-bottom:6px">Your Details</h3>
+          <p style="margin-bottom:24px;font-size:.9rem">We'll use this to confirm your appointment and send reminders.</p>
+
+          <form id="bookingForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Full Name *</label>
+                <input type="text" id="patientName" class="form-input" placeholder="Rahul Sharma" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Phone Number *</label>
+                <input type="tel" id="patientPhone" class="form-input" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" id="patientEmail" class="form-input" placeholder="rahul@example.com">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Date of Birth</label>
+                <input type="date" id="patientDob" class="form-input">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Chief Concern / Symptoms</label>
+              <textarea class="form-textarea" id="patientConcern" placeholder="Describe your main dental concern (optional)..." rows="3"></textarea>
+            </div>
+
+            <div style="background:var(--accent);border:1px solid rgba(8,145,178,.2);border-radius:var(--radius-lg);padding:16px;margin-bottom:20px">
+              <label style="display:flex;align-items:flex-start;gap:12px;cursor:pointer">
+                <input type="checkbox" id="whatsappConsent" checked style="margin-top:2px;accent-color:var(--primary);width:18px;height:18px">
+                <span style="font-size:.88rem;color:var(--text-body)">
+                  <strong>Send me WhatsApp updates</strong> — appointment confirmation, 24-hour reminder, and post-visit care tips. 
+                  <span style="color:var(--primary);font-weight:700">(Recommended)</span>
+                </span>
+              </label>
+            </div>
+
+            <div class="deposit-box">
+              <div class="deposit-box-title">
+                <span class="material-symbols-outlined" style="font-size:18px">payments</span>
+                Secure Your Slot — ₹200 Token Deposit
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin:8px 0">
+                <div class="deposit-amount">₹200</div>
+                <div style="font-size:.72rem;color:#92400e;opacity:.7">Adjusted against treatment cost</div>
+              </div>
+              <div class="deposit-box-desc">A small refundable deposit confirms your booking and reduces missed appointments by 70%. Pay via UPI/card.</div>
+              <div style="display:flex;gap:8px;margin-top:12px">
+                <button type="button" class="btn btn-sm" style="background:#92400e;color:white;flex:1" id="payDepositBtn">
+                  <span class="material-symbols-outlined" style="font-size:16px">lock</span>
+                  Pay ₹200 via Razorpay
+                </button>
+                <button type="button" class="btn btn-sm btn-secondary" id="skipDepositBtn" style="flex:1">Skip (No Deposit)</button>
+              </div>
+            </div>
+
+            <div style="margin-top:24px;display:flex;gap:12px;justify-content:space-between">
+              <button class="btn btn-secondary" id="backTo2" type="button"><span class="material-symbols-outlined icon">arrow_back</span> Back</button>
+              <button class="btn btn-primary btn-lg" type="submit" id="confirmBtn">
+                <span class="material-symbols-outlined icon">calendar_month</span>
+                Confirm Appointment
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Panel 4: Confirmation -->
+        <div class="booking-panel" id="panel-4">
+          <div class="confirmation-card">
+            <div class="confirmation-icon">
+              <span class="material-symbols-outlined" style="font-size:40px;font-variation-settings:'FILL' 1">task_alt</span>
+            </div>
+            <h2 style="margin-bottom:8px">Appointment Confirmed! 🎉</h2>
+            <p style="margin-bottom:24px">Your appointment has been booked. A WhatsApp confirmation has been sent to your phone.</p>
+
+            <div style="background:var(--bg);border-radius:var(--radius-lg);padding:20px;margin-bottom:24px;text-align:left">
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+                <div><div style="font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Patient</div><div style="font-weight:800;color:var(--secondary)" id="confName">—</div></div>
+                <div><div style="font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Service</div><div style="font-weight:800;color:var(--secondary)" id="confService">—</div></div>
+                <div><div style="font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Doctor</div><div style="font-weight:800;color:var(--secondary)" id="confDoctor">—</div></div>
+                <div><div style="font-size:.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px">Date & Time</div><div style="font-weight:800;color:var(--secondary)" id="confDateTime">—</div></div>
+              </div>
+            </div>
+
+            <div class="whatsapp-preview">
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+                <div style="width:32px;height:32px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;font-size:16px">🦷</div>
+                <div style="color:white;font-weight:700;font-size:.88rem">Lumina Dental</div>
+              </div>
+              <div class="wa-msg" id="waMessagePreview">
+                ✅ *Appointment Confirmed!*<br><br>
+                📛 Name: Loading...<br>
+                🦷 Service: Loading...<br>
+                👨‍⚕️ Doctor: Loading...<br>
+                📅 Date & Time: Loading...<br>
+                📍 Lumina Dental, Linking Rd, Bandra West<br>
+                📞 +91 98765 43210<br><br>
+                Please arrive 5 minutes early. Reply CANCEL to cancel (2+ hours notice required).<br><br>
+                _DentAI — Lumina Dental Clinic_
+                <div class="wa-time">Delivered ✓✓</div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+              <a href="index.html" class="btn btn-secondary">Back to Home</a>
+              <a href="services.html" class="btn btn-primary">Explore Services</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Sidebar Summary -->
+      <div style="width:320px;flex-shrink:0" class="booking-sidebar">
+        <div class="booking-summary">
+          <div class="booking-summary-title">
+            <span class="material-symbols-outlined" style="color:var(--primary)">receipt_long</span>
+            Booking Summary
+          </div>
+          <div class="booking-summary-item">
+            <div class="summary-icon"><span class="material-symbols-outlined">medical_services</span></div>
+            <div>
+              <div class="summary-label">Service</div>
+              <div class="summary-value" id="sumService"><span class="summary-empty">Not selected</span></div>
+            </div>
+          </div>
+          <div class="booking-summary-item">
+            <div class="summary-icon"><span class="material-symbols-outlined">person</span></div>
+            <div>
+              <div class="summary-label">Doctor</div>
+              <div class="summary-value" id="sumDoctor">Dr. Priya Sharma</div>
+            </div>
+          </div>
+          <div class="booking-summary-item">
+            <div class="summary-icon"><span class="material-symbols-outlined">calendar_month</span></div>
+            <div>
+              <div class="summary-label">Date & Time</div>
+              <div class="summary-value" id="sumDateTime"><span class="summary-empty">Not selected</span></div>
+            </div>
+          </div>
+          <div class="booking-summary-item">
+            <div class="summary-icon"><span class="material-symbols-outlined">schedule</span></div>
+            <div>
+              <div class="summary-label">Duration</div>
+              <div class="summary-value" id="sumDuration"><span class="summary-empty">—</span></div>
+            </div>
+          </div>
+          <div class="booking-summary-item">
+            <div class="summary-icon"><span class="material-symbols-outlined">payments</span></div>
+            <div>
+              <div class="summary-label">Estimated Cost</div>
+              <div class="summary-value" id="sumPrice"><span class="summary-empty">—</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="deposit-box" style="margin-top:16px">
+          <div class="deposit-box-title">
+            <span class="material-symbols-outlined" style="font-size:18px">lock</span>
+            No-Show Guarantee
+          </div>
+          <div class="deposit-box-desc">Clinics with ₹200 deposits see 70% fewer no-shows. Your slot is guaranteed once deposit is paid.</div>
+        </div>
+
+        <!-- Trust signals -->
+        <div class="card" style="margin-top:16px;padding:20px">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;align-items:center;gap:10px;font-size:.83rem">
+              <span class="material-symbols-outlined" style="color:var(--success);font-size:18px">check_circle</span>
+              <span>Free cancellation up to 2 hours before</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.83rem">
+              <span class="material-symbols-outlined" style="color:var(--success);font-size:18px">check_circle</span>
+              <span>WhatsApp confirmation immediately</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.83rem">
+              <span class="material-symbols-outlined" style="color:var(--success);font-size:18px">check_circle</span>
+              <span>24-hour reminder sent automatically</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;font-size:.83rem">
+              <span class="material-symbols-outlined" style="color:var(--success);font-size:18px">check_circle</span>
+              <span>New patients get free first consultation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/components.js"></script>
+<script src="js/booking.js"></script>
+</body>
+</html>

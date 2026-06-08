@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Appointment OS — Lumina Dental Clinic Dashboard</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body class="dashboard-body">
+
+<!-- ═══════ SIDEBAR ═══════ -->
+<button class="sidebar-toggle-btn" id="sidebarToggle" aria-label="Open menu">
+  <span class="material-symbols-outlined">menu</span>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon"><span class="material-symbols-outlined" style="font-size:20px">dentistry</span></div>
+    <span class="sidebar-logo-text">Lumina <span>OS</span></span>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="sidebar-label">Main</div>
+    <a href="#" class="sidebar-link active" data-tab="overview">
+      <span class="material-symbols-outlined">dashboard</span>
+      Overview
+      <span class="sidebar-badge">3</span>
+    </a>
+    <a href="#" class="sidebar-link" data-tab="calendar">
+      <span class="material-symbols-outlined">calendar_month</span>
+      Calendar
+    </a>
+    <a href="#" class="sidebar-link" data-tab="patients">
+      <span class="material-symbols-outlined">group</span>
+      Patients
+      <span class="sidebar-badge">12</span>
+    </a>
+    <a href="#" class="sidebar-link" data-tab="leads">
+      <span class="material-symbols-outlined">contact_phone</span>
+      AI Leads
+      <span class="sidebar-badge red">7</span>
+    </a>
+    <a href="#" class="sidebar-link" data-tab="analytics">
+      <span class="material-symbols-outlined">analytics</span>
+      Analytics
+    </a>
+    <a href="#" class="sidebar-link" data-tab="reminders">
+      <span class="material-symbols-outlined">notifications_active</span>
+      Reminders
+      <span class="sidebar-badge">5</span>
+    </a>
+
+    <div class="sidebar-label">Clinic</div>
+    <a href="#" class="sidebar-link">
+      <span class="material-symbols-outlined">receipt_long</span>
+      Billing
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="material-symbols-outlined">star_rate</span>
+      Reviews
+    </a>
+    <a href="#" class="sidebar-link">
+      <span class="material-symbols-outlined">campaign</span>
+      Recall Campaigns
+    </a>
+    <a href="index.html" class="sidebar-link" target="_blank">
+      <span class="material-symbols-outlined">open_in_new</span>
+      View Website
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar">RS</div>
+      <div>
+        <div class="sidebar-user-name">Dr. Rajesh Sharma</div>
+        <div class="sidebar-user-role">Admin · Lumina Dental</div>
+      </div>
+      <span class="material-symbols-outlined sidebar-user-settings">settings</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ═══════ MAIN ═══════ -->
+<main class="dash-main">
+  <!-- Top Bar -->
+  <div class="dash-topbar">
+    <div class="dash-topbar-left">
+      <div>
+        <div class="dash-page-title" id="pageTitle">Overview</div>
+        <div class="dash-date" id="dashDate"></div>
+      </div>
+    </div>
+    <div class="dash-topbar-right">
+      <div class="dash-search">
+        <span class="material-symbols-outlined" style="font-size:18px">search</span>
+        <input type="text" placeholder="Search patients, appointments...">
+      </div>
+      <button class="dash-icon-btn" title="Notifications">
+        <span class="material-symbols-outlined">notifications</span>
+        <div class="dash-notif-dot"></div>
+      </button>
+      <button class="dash-icon-btn" title="Add appointment" id="quickAddBtn">
+        <span class="material-symbols-outlined">add</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Content -->
+  <div class="dash-content">
+
+    <!-- ─── OVERVIEW TAB ─── -->
+    <div class="dash-panel active" id="tab-overview">
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Today's Appointments</div>
+          <div class="kpi-value">14</div>
+          <div class="kpi-change up"><span class="material-symbols-outlined" style="font-size:14px">trending_up</span>+2 vs yesterday</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">calendar_month</span></div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">Revenue Today</div>
+          <div class="kpi-value">₹38.4K</div>
+          <div class="kpi-change up"><span class="material-symbols-outlined" style="font-size:14px">trending_up</span>+₹6.2K vs yesterday</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">payments</span></div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-label">New AI Leads</div>
+          <div class="kpi-value">7</div>
+          <div class="kpi-change up"><span class="material-symbols-outlined" style="font-size:14px">trending_up</span>+4 today</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">smart_toy</span></div>
+        </div>
+        <div class="kpi-card red">
+          <div class="kpi-label">No-Shows Today</div>
+          <div class="kpi-value">1</div>
+          <div class="kpi-change down"><span class="material-symbols-outlined" style="font-size:14px">trending_down</span>-2 vs last week avg</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">person_off</span></div>
+        </div>
+      </div>
+
+      <!-- Chart + Calendar -->
+      <div class="chart-grid">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div>
+              <div class="chart-title">Revenue & Patients</div>
+              <div class="chart-subtitle">Last 6 months performance</div>
+            </div>
+            <div class="chart-tabs">
+              <div class="chart-tab active">Revenue</div>
+              <div class="chart-tab">Patients</div>
+            </div>
+          </div>
+          <canvas id="revenueChart" height="220"></canvas>
+        </div>
+        <div class="chart-card" style="padding:0">
+          <div class="appt-list-header" style="padding:16px 20px">
+            <div class="appt-list-title">📅 Mini Calendar</div>
+          </div>
+          <div class="mini-cal" id="miniCal">
+            <div class="mini-cal-header">
+              <button class="mini-cal-nav" id="miniCalPrev"><span class="material-symbols-outlined">chevron_left</span></button>
+              <div class="mini-cal-month" id="miniCalMonth"></div>
+              <button class="mini-cal-nav" id="miniCalNext"><span class="material-symbols-outlined">chevron_right</span></button>
+            </div>
+            <div class="mini-cal-grid" id="miniCalDays"></div>
+          </div>
+          <div class="upcoming-list" id="upcomingList">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's Appointments -->
+      <div class="appt-grid">
+        <div class="appt-list-card">
+          <div class="appt-list-header">
+            <div class="appt-list-title">📋 Today's Appointments</div>
+            <div style="display:flex;gap:8px">
+              <button class="dash-icon-btn" style="width:32px;height:32px;border-radius:7px" title="Add appointment"><span class="material-symbols-outlined" style="font-size:16px">add</span></button>
+              <button class="dash-icon-btn" style="width:32px;height:32px;border-radius:7px" title="Export"><span class="material-symbols-outlined" style="font-size:16px">download</span></button>
+            </div>
+          </div>
+          <table class="appt-table">
+            <thead>
+              <tr><th>Patient</th><th>Treatment</th><th>Time</th><th>Status</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="todayAppointments"></tbody>
+          </table>
+        </div>
+
+        <div class="chart-card" style="padding:0">
+          <div class="chart-header" style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06)">
+            <div>
+              <div class="chart-title">Treatment Mix</div>
+              <div class="chart-subtitle">This month</div>
+            </div>
+          </div>
+          <canvas id="treatmentChart" height="220" style="padding:20px"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── CALENDAR TAB ─── -->
+    <div class="dash-panel" id="tab-calendar">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2 style="color:white;font-size:1.2rem">Appointment Calendar</h2>
+          <p style="color:rgba(255,255,255,.4);font-size:.82rem">Manage all appointments, slots, and availability</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="dash-icon-btn"><span class="material-symbols-outlined">chevron_left</span></button>
+          <button style="padding:8px 16px;border-radius:9px;background:rgba(8,145,178,.2);color:#67e8f9;border:1px solid rgba(8,145,178,.3);font-weight:700;font-size:.82rem;cursor:pointer">Today</button>
+          <button class="dash-icon-btn"><span class="material-symbols-outlined">chevron_right</span></button>
+        </div>
+      </div>
+      <div class="full-calendar">
+        <div class="cal-header">
+          <div class="cal-month" id="fullCalMonth">June 2026</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="cal-view-tabs">
+              <div class="cal-view-tab active">Month</div>
+              <div class="cal-view-tab">Week</div>
+              <div class="cal-view-tab">Day</div>
+            </div>
+            <button class="dash-icon-btn" style="width:36px;height:36px"><span class="material-symbols-outlined" style="font-size:18px">add</span></button>
+          </div>
+        </div>
+        <div class="cal-grid-header">
+          <div class="cal-day-name">Sun</div><div class="cal-day-name">Mon</div><div class="cal-day-name">Tue</div>
+          <div class="cal-day-name">Wed</div><div class="cal-day-name">Thu</div><div class="cal-day-name">Fri</div><div class="cal-day-name">Sat</div>
+        </div>
+        <div class="cal-grid" id="fullCalGrid"></div>
+      </div>
+
+      <!-- Legend -->
+      <div style="display:flex;gap:14px;flex-wrap:wrap;margin-top:16px">
+        <div class="legend-item"><div class="legend-dot" style="background:#0891b2"></div>General</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ef4444"></div>RCT</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#a855f7"></div>Cosmetic</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>Pediatric</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>Implant</div>
+      </div>
+    </div>
+
+    <!-- ─── PATIENTS TAB ─── -->
+    <div class="dash-panel" id="tab-patients">
+      <div class="patient-table-card">
+        <div class="patient-table-header">
+          <div>
+            <div style="color:white;font-weight:800;font-size:1rem">Patient Records</div>
+            <div style="color:rgba(255,255,255,.4);font-size:.78rem;margin-top:2px">847 total patients</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <div class="patient-table-filters">
+              <div class="filter-chip active">All</div>
+              <div class="filter-chip">New</div>
+              <div class="filter-chip">Returning</div>
+              <div class="filter-chip">Overdue</div>
+            </div>
+            <button class="btn btn-primary btn-sm">
+              <span class="material-symbols-outlined" style="font-size:16px">person_add</span>
+              Add Patient
+            </button>
+          </div>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Phone</th>
+              <th>Last Visit</th>
+              <th>Treatment</th>
+              <th>Balance</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="patientsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─── LEADS TAB ─── -->
+    <div class="dash-panel" id="tab-leads">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <h2 style="color:white;font-size:1.2rem">AI Chatbot Leads</h2>
+          <p style="color:rgba(255,255,255,.4);font-size:.82rem">Leads captured by DentAI — scored by booking intent</p>
+        </div>
+        <div class="badge badge-success" style="font-size:.82rem;padding:8px 16px">7 new leads today</div>
+      </div>
+      <div class="lead-grid">
+        <div>
+          <div class="lead-col-header hot">🔥 Hot Leads <span style="background:rgba(239,68,68,.2);padding:2px 8px;border-radius:10px;font-size:.7rem">3</span></div>
+          <div id="hotLeads"></div>
+        </div>
+        <div>
+          <div class="lead-col-header warm">🌡️ Warm Leads <span style="background:rgba(245,158,11,.2);padding:2px 8px;border-radius:10px;font-size:.7rem">2</span></div>
+          <div id="warmLeads"></div>
+        </div>
+        <div>
+          <div class="lead-col-header cold">❄️ Cold Leads <span style="background:rgba(8,145,178,.2);padding:2px 8px;border-radius:10px;font-size:.7rem">2</span></div>
+          <div id="coldLeads"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── ANALYTICS TAB ─── -->
+    <div class="dash-panel" id="tab-analytics">
+      <div class="kpi-grid" style="margin-bottom:24px">
+        <div class="kpi-card">
+          <div class="kpi-label">This Month Revenue</div>
+          <div class="kpi-value">₹4.2L</div>
+          <div class="kpi-change up"><span class="material-symbols-outlined" style="font-size:14px">trending_up</span>+18% vs last month</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">payments</span></div>
+        </div>
+        <div class="kpi-card green">
+          <div class="kpi-label">New Patients</div>
+          <div class="kpi-value">64</div>
+          <div class="kpi-change up"><span class="material-symbols-outlined" style="font-size:14px">trending_up</span>+12 vs last month</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">person_add</span></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Chatbot Conversions</div>
+          <div class="kpi-value">34%</div>
+          <div class="kpi-change up"><span class="material-symbols-outlined" style="font-size:14px">trending_up</span>+6% vs last month</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">smart_toy</span></div>
+        </div>
+        <div class="kpi-card orange">
+          <div class="kpi-label">No-Show Rate</div>
+          <div class="kpi-value">6.2%</div>
+          <div class="kpi-change up" style="color:#4ade80"><span class="material-symbols-outlined" style="font-size:14px">trending_down</span>-3.8% vs Q1</div>
+          <div class="kpi-icon"><span class="material-symbols-outlined">person_off</span></div>
+        </div>
+      </div>
+
+      <div class="analytics-row">
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><div class="chart-title">Monthly Revenue</div><div class="chart-subtitle">₹ — last 6 months</div></div>
+          </div>
+          <canvas id="analyticsRevChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><div class="chart-title">Traffic Sources</div><div class="chart-subtitle">Where patients come from</div></div>
+          </div>
+          <canvas id="trafficChart" height="200"></canvas>
+        </div>
+        <div class="chart-card">
+          <div class="chart-header">
+            <div><div class="chart-title">No-Show Trend</div><div class="chart-subtitle">% rate monthly</div></div>
+          </div>
+          <canvas id="noShowChart" height="200"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── REMINDERS TAB ─── -->
+    <div class="dash-panel" id="tab-reminders">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <div>
+          <h2 style="color:white;font-size:1.2rem">Reminders & Recall Queue</h2>
+          <p style="color:rgba(255,255,255,.4);font-size:.82rem">Automated WhatsApp/SMS reminders sent by DentAI</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <div class="badge" style="background:rgba(34,197,94,.12);color:#4ade80;padding:8px 14px;font-size:.8rem">✓ 18 sent today</div>
+          <div class="badge" style="background:rgba(245,158,11,.12);color:#fbbf24;padding:8px 14px;font-size:.8rem">⏳ 5 pending</div>
+        </div>
+      </div>
+      <div class="chart-card" style="padding:0;margin-bottom:18px">
+        <div class="appt-list-header">
+          <div class="appt-list-title">📲 Upcoming Reminders</div>
+          <div style="display:flex;gap:8px">
+            <div class="filter-chip active" style="background:rgba(8,145,178,.15);color:#67e8f9;border:1px solid rgba(8,145,178,.25)">All</div>
+            <div class="filter-chip">WhatsApp</div>
+            <div class="filter-chip">SMS</div>
+          </div>
+        </div>
+        <div style="padding:16px 20px">
+          <div class="reminder-list" id="reminderList"></div>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <div class="chart-header">
+          <div><div class="chart-title">🔄 Recall Campaigns</div><div class="chart-subtitle">Patients not seen in 6+ months</div></div>
+          <button class="btn btn-primary btn-sm"><span class="material-symbols-outlined" style="font-size:16px">send</span> Send Campaign</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:24px;background:rgba(255,255,255,.04);border-radius:12px;padding:16px;margin-top:12px">
+          <div style="text-align:center">
+            <div style="font-family:var(--font-display);font-size:2rem;font-weight:900;color:#67e8f9">127</div>
+            <div style="font-size:.75rem;color:rgba(255,255,255,.45)">Overdue patients</div>
+          </div>
+          <div style="flex:1">
+            <p style="font-size:.85rem;color:rgba(255,255,255,.6);line-height:1.6">127 patients haven't visited in 6+ months. Send them an automated recall message on WhatsApp to bring them back. Estimated revenue from 20% conversion: <strong style="color:#4ade80">₹95,000+</strong></p>
+          </div>
+          <button class="btn btn-primary btn-sm">Preview Message</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Quick Add Modal -->
+<div id="quickAddModal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:9000;display:flex;align-items:center;justify-content:center;padding:20px" class="hidden">
+  <div style="background:#1e293b;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px;width:100%;max-width:480px;position:relative">
+    <button id="closeModal" style="position:absolute;top:16px;right:16px;color:rgba(255,255,255,.5);font-size:22px;cursor:pointer" aria-label="Close modal">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    <h3 style="color:white;margin-bottom:20px;font-size:1.1rem">➕ Add Walk-In Appointment</h3>
+    <div class="form-group">
+      <label class="form-label" style="color:rgba(255,255,255,.6)">Patient Name</label>
+      <input type="text" class="form-input" placeholder="Patient name" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:white">
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" style="color:rgba(255,255,255,.6)">Phone</label>
+        <input type="tel" class="form-input" placeholder="+91..." style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:white">
+      </div>
+      <div class="form-group">
+        <label class="form-label" style="color:rgba(255,255,255,.6)">Treatment</label>
+        <select class="form-select" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:white">
+          <option>General Checkup</option>
+          <option>Teeth Cleaning</option>
+          <option>Root Canal</option>
+          <option>Whitening</option>
+          <option>Emergency</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" style="color:rgba(255,255,255,.6)">Date</label>
+        <input type="date" class="form-input" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:white">
+      </div>
+      <div class="form-group">
+        <label class="form-label" style="color:rgba(255,255,255,.6)">Time</label>
+        <input type="time" class="form-input" style="background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:white">
+      </div>
+    </div>
+    <button class="btn btn-primary" style="width:100%;margin-top:8px" id="saveAppt">
+      <span class="material-symbols-outlined icon">add</span>
+      Add Appointment
+    </button>
+  </div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="js/dashboard.js"></script>
+</body>
+</html>

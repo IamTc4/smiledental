@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental Health Blog | Expert Dental Advice for Mumbai | Lumina Dental</title>
+  <meta name="description" content="Expert dental health articles from Mumbai dentists. Learn about dental implant costs, RCT vs extraction, tooth pain remedies, Invisalign, and more.">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/shared.css">
+  <style>
+    .blog-hero { background: linear-gradient(135deg, var(--secondary), #1e293b); padding: calc(var(--header-h) + 48px) 0 64px; color: white; }
+    .blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .blog-card-full { background: white; border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-light); transition: all var(--transition); }
+    .blog-card-full:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .blog-img { height: 220px; overflow: hidden; position: relative; }
+    .blog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .blog-card-full:hover .blog-img img { transform: scale(1.06); }
+    .blog-cat-badge { position: absolute; top: 14px; left: 14px; background: var(--primary); color: white; padding: 4px 12px; border-radius: 20px; font-size: .72rem; font-weight: 800; }
+    .blog-read-time { position: absolute; top: 14px; right: 14px; background: rgba(15,23,42,.7); color: white; padding: 4px 10px; border-radius: 20px; font-size: .7rem; font-weight: 700; backdrop-filter: blur(4px); }
+    .blog-body { padding: 22px; }
+    .blog-title { font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; color: var(--secondary); line-height: 1.4; transition: color .2s; }
+    .blog-card-full:hover .blog-title { color: var(--primary); }
+    .blog-excerpt { font-size: .85rem; color: var(--text-muted); line-height: 1.65; margin-bottom: 16px; }
+    .blog-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid var(--border-light); }
+    .blog-author { display: flex; align-items: center; gap: 8px; }
+    .blog-author img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; }
+    .blog-author-name { font-size: .78rem; font-weight: 700; color: var(--secondary); }
+    .blog-author-date { font-size: .7rem; color: var(--text-muted); }
+    .blog-read-link { font-size: .78rem; font-weight: 700; color: var(--primary); display: flex; align-items: center; gap: 4px; }
+    .blog-featured { grid-column: span 2; }
+    .blog-featured .blog-img { height: 300px; }
+    .blog-featured .blog-title { font-size: 1.3rem; }
+    .blog-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .blog-tag { padding: 6px 16px; border-radius: var(--radius-full); font-size: .78rem; font-weight: 700; cursor: pointer; border: 1.5px solid var(--border); background: white; color: var(--text-muted); transition: all .2s; }
+    .blog-tag:hover, .blog-tag.active { background: var(--primary); border-color: var(--primary); color: white; }
+    .newsletter-box { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); border-radius: var(--radius-xl); padding: 40px; text-align: center; color: white; }
+    .newsletter-box h3 { color: white; margin-bottom: 8px; }
+    .newsletter-form { display: flex; gap: 10px; max-width: 440px; margin: 20px auto 0; }
+    .newsletter-input { flex: 1; border: none; border-radius: var(--radius-full); padding: 14px 20px; font-size: .9rem; font-family: inherit; outline: none; }
+    @media(max-width:768px){ .blog-grid { grid-template-columns: 1fr; } .blog-featured { grid-column: span 1; } .blog-featured .blog-img { height: 220px; } .newsletter-form { flex-direction: column; } }
+  </style>
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><div class="nav-logo-icon"><span class="material-symbols-outlined" style="font-size:22px">dentistry</span></div><span class="nav-logo-text">Lumina <span>Dental</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="services.html" class="nav-link">Services</a>
+        <a href="doctor.html" class="nav-link">Our Doctors</a>
+        <a href="blog.html" class="nav-link active">Patient Resources</a>
+        <a href="emergency.html" class="nav-link" style="color:var(--emergency)">Emergency</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="tel:+919876543210" class="nav-phone"><span class="material-symbols-outlined">call</span>+91 98765 43210</a>
+        <a href="booking.html" class="btn btn-primary btn-sm">Book Now</a>
+      </div>
+      <button class="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<nav class="mobile-menu">
+  <a href="index.html" class="mobile-nav-link">Home <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="services.html" class="mobile-nav-link">Services <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="emergency.html" class="mobile-nav-link" style="color:var(--emergency)">🚨 Emergency <span class="material-symbols-outlined">chevron_right</span></a>
+  <a href="booking.html" class="btn btn-primary" style="margin-top:16px;width:100%;justify-content:center">Book Appointment</a>
+</nav>
+
+<section class="blog-hero">
+  <div class="container">
+    <div class="section-label" style="background:rgba(8,145,178,.15);border-color:rgba(8,145,178,.3);color:#67e8f9">Patient Education</div>
+    <h1 style="color:white;margin:12px 0 16px">Dental Health for Mumbai Patients</h1>
+    <p style="color:rgba(255,255,255,.7);max-width:580px;font-size:1.05rem">Expert advice from our dentists — covering costs, procedures, home care, and everything you need to know about your dental health.</p>
+  </div>
+</section>
+
+<section class="section-sm" style="background:var(--bg)">
+  <div class="container">
+    <!-- Filter tags -->
+    <div class="blog-tags reveal">
+      <div class="blog-tag active">All Articles</div>
+      <div class="blog-tag">Dental Pain</div>
+      <div class="blog-tag">Cost Guides</div>
+      <div class="blog-tag">Treatment Info</div>
+      <div class="blog-tag">Orthodontics</div>
+      <div class="blog-tag">Pediatric</div>
+      <div class="blog-tag">Cosmetic</div>
+      <div class="blog-tag">Emergency</div>
+    </div>
+
+    <div class="blog-grid reveal">
+      <!-- Featured Article -->
+      <article class="blog-card-full blog-featured">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=700&q=80" alt="Tooth pain at night remedies">
+          <div class="blog-cat-badge">Dental Pain</div>
+          <div class="blog-read-time">📖 5 min read</div>
+        </div>
+        <div class="blog-body">
+          <h2 class="blog-title">Tooth Pain at Night: 7 Home Remedies That Actually Work (Mumbai Dentist's Guide)</h2>
+          <p class="blog-excerpt">Woken up at 2 AM with a throbbing toothache? You're not alone — tooth pain often worsens at night because lying down increases blood pressure to your head. Here are 7 dentist-approved remedies to get you through the night, and when to call us immediately...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=47" alt="Dr. Priya Sharma">
+              <div><div class="blog-author-name">Dr. Priya Sharma</div><div class="blog-author-date">June 1, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read Article <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 2 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=400&q=80" alt="Dental implant procedure">
+          <div class="blog-cat-badge">Cost Guide</div>
+          <div class="blog-read-time">📖 8 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">Cost of Dental Implants in Mumbai 2026 — Complete Guide with Price Breakdown</h3>
+          <p class="blog-excerpt">Everything about dental implant costs in Mumbai — from basic titanium to premium zirconia, what affects the price, and red flags to watch for when prices seem too low...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=68" alt="Dr. Rajesh Patel">
+              <div><div class="blog-author-name">Dr. Rajesh Patel</div><div class="blog-author-date">May 28, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 3 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=400&q=80" alt="RCT vs extraction">
+          <div class="blog-cat-badge">Treatment Guide</div>
+          <div class="blog-read-time">📖 6 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">RCT vs Extraction: What Mumbai Dentists Actually Recommend</h3>
+          <p class="blog-excerpt">Should you save the tooth with RCT or pull it out? Most patients ask this. The answer depends on 4 key factors — and it's almost never what you'd expect...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=47" alt="Dr. Priya Sharma">
+              <div><div class="blog-author-name">Dr. Priya Sharma</div><div class="blog-author-date">May 20, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 4 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1598257006463-85e62b87a9e7?w=400&q=80" alt="Invisalign vs metal braces">
+          <div class="blog-cat-badge">Orthodontics</div>
+          <div class="blog-read-time">📖 7 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">Invisalign vs Metal Braces in Mumbai: Which Is Right for You in 2026?</h3>
+          <p class="blog-excerpt">A detailed comparison of Invisalign and traditional braces — cost, comfort, effectiveness, and what Mumbai patients actually prefer after treatment...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=29" alt="Dr. Ananya Iyer">
+              <div><div class="blog-author-name">Dr. Ananya Iyer</div><div class="blog-author-date">May 15, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 5 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80" alt="Emergency dentist Mumbai">
+          <div class="blog-cat-badge">Emergency</div>
+          <div class="blog-read-time">📖 4 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">Signs You Need an Emergency Dentist Right Now — Not Tomorrow</h3>
+          <p class="blog-excerpt">Some dental problems can wait. Others can't — and waiting even 24 hours can make it 10x worse. Here's how to tell the difference...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=68" alt="Dr. Rajesh Patel">
+              <div><div class="blog-author-name">Dr. Rajesh Patel</div><div class="blog-author-date">May 10, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 6 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1588776814546-1ffedfa3bbf9?w=400&q=80" alt="Child's first dentist visit">
+          <div class="blog-cat-badge">Pediatric</div>
+          <div class="blog-read-time">📖 5 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">Your Child's First Dentist Visit — What to Expect (and How to Prepare)</h3>
+          <p class="blog-excerpt">Most parents dread the first dental visit as much as their kids. Here's what actually happens, how to prepare your child, and why the first visit sets the tone for a lifetime...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=47" alt="Dr. Priya Sharma">
+              <div><div class="blog-author-name">Dr. Priya Sharma</div><div class="blog-author-date">May 5, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 7 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1570612861542-284f4c12e75f?w=400&q=80" alt="Teeth whitening guide Mumbai">
+          <div class="blog-cat-badge">Cosmetic</div>
+          <div class="blog-read-time">📖 6 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">Teeth Whitening at Home vs Clinic — Mumbai Dentist's Honest Comparison</h3>
+          <p class="blog-excerpt">Whitening strips, charcoal toothpaste, and oil pulling vs professional in-chair whitening — what actually works, what doesn't, and what can damage your enamel...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=47" alt="Dr. Priya Sharma">
+              <div><div class="blog-author-name">Dr. Priya Sharma</div><div class="blog-author-date">April 28, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 8 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=400&q=80" alt="How often to visit dentist">
+          <div class="blog-cat-badge">Prevention</div>
+          <div class="blog-read-time">📖 4 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">How Often Should You Visit the Dentist? (The Answer Might Surprise You)</h3>
+          <p class="blog-excerpt">Every 6 months is the general rule — but is it right for everyone? The truth is, your dental visit frequency depends on your risk profile. Here's how to figure out yours...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=68" alt="Dr. Rajesh Patel">
+              <div><div class="blog-author-name">Dr. Rajesh Patel</div><div class="blog-author-date">April 20, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 9 -->
+      <article class="blog-card-full">
+        <div class="blog-img">
+          <img src="https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=400&q=80" alt="Dental implant process step by step">
+          <div class="blog-cat-badge">Treatment Guide</div>
+          <div class="blog-read-time">📖 9 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">Dental Implants: Complete Step-by-Step Process Explained by Mumbai Specialist</h3>
+          <p class="blog-excerpt">From the first consultation to the final crown — here's exactly what happens during a dental implant procedure, how long each stage takes, and what you'll feel...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=68" alt="Dr. Rajesh Patel">
+              <div><div class="blog-author-name">Dr. Rajesh Patel</div><div class="blog-author-date">April 12, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Article 10 -->
+      <article class="blog-card-full">
+        <div class="blog-img" style="background:linear-gradient(135deg,var(--secondary),var(--secondary-mid));display:flex;align-items:center;justify-content:center">
+          <div style="text-align:center;color:white;padding:20px">
+            <div style="font-size:48px;margin-bottom:8px">🤖</div>
+            <div style="font-family:var(--font-display);font-weight:900;font-size:1.1rem">AI Dental Guide</div>
+          </div>
+          <div class="blog-cat-badge" style="background:#7c3aed">AI + SEO</div>
+          <div class="blog-read-time">📖 7 min read</div>
+        </div>
+        <div class="blog-body">
+          <h3 class="blog-title">Why Your Dentist Should Be on ChatGPT in 2026 — The New Patient Journey</h3>
+          <p class="blog-excerpt">70% of patients now use ChatGPT or Google AI to research their dental problem before booking. If your clinic isn't showing up there, you're losing patients to someone who is...</p>
+          <div class="blog-footer">
+            <div class="blog-author">
+              <img src="https://i.pravatar.cc/100?img=47" alt="Dr. Priya Sharma">
+              <div><div class="blog-author-name">Dr. Priya Sharma</div><div class="blog-author-date">April 5, 2026</div></div>
+            </div>
+            <a href="#" class="blog-read-link">Read <span class="material-symbols-outlined" style="font-size:16px">arrow_forward</span></a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- Newsletter -->
+    <div class="newsletter-box reveal" style="margin-top:60px">
+      <div class="section-label" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:white;margin:0 auto 12px;display:block;width:fit-content">Newsletter</div>
+      <h3>Get Dental Tips Delivered to WhatsApp</h3>
+      <p style="color:rgba(255,255,255,.8);margin-bottom:4px">Monthly dental health tips, special offers, and recall reminders from our doctors. No spam, just good dental advice.</p>
+      <div class="newsletter-form">
+        <input type="tel" class="newsletter-input" placeholder="Your WhatsApp number (+91...)">
+        <a href="https://wa.me/919876543210?text=Subscribe+me+to+Lumina+Dental+health+tips" target="_blank" class="btn btn-whatsapp">Subscribe</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-bottom:24px;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:24px">
+      <div class="footer-logo"><div class="footer-logo-icon"><span class="material-symbols-outlined" style="font-size:22px">dentistry</span></div><span class="footer-logo-text">Lumina Dental</span></div>
+      <div style="display:flex;gap:24px;flex-wrap:wrap">
+        <a href="index.html" class="footer-link">Home</a>
+        <a href="services.html" class="footer-link">Services</a>
+        <a href="booking.html" class="footer-link">Book</a>
+        <a href="emergency.html" class="footer-link">Emergency</a>
+        <a href="dashboard.html" class="footer-link">Clinic OS</a>
+      </div>
+    </div>
+    <p style="text-align:center;font-size:.82rem;color:rgba(255,255,255,.4)">© 2026 Lumina Dental Clinic · Bandra West, Mumbai · <a href="tel:+919876543210" style="color:var(--primary)">+91 98765 43210</a></p>
+  </div>
+</footer>
+
+<script src="js/components.js"></script>
+<script>
+  // Blog tag filter
+  document.querySelectorAll('.blog-tag').forEach(tag => {
+    tag.addEventListener('click', () => {
+      document.querySelectorAll('.blog-tag').forEach(t => t.classList.remove('active'));
+      tag.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
